@@ -138,7 +138,14 @@
       cta_form: "I'm ready, open WhatsApp", f_note: 'WhatsApp will open with your message ready to send.',
       foot_aria: 'Footer', slogan: 'Your health, our priority',
       legal: 'Information is for guidance only. Services are provided by trained staff.',
-      up: 'Back to top', wa_bub: 'Can we help?', wa_aria: 'WhatsApp'
+      up: 'Back to top', wa_bub: 'Can we help?', wa_aria: 'WhatsApp',
+      cdmx: 'Mexico City', mob_aria: 'Mobile',
+      alt_mujer: 'Woman receiving IV therapy in the comfort of her home with EMC Solutions',
+      alt_enf: 'Professional EMC Solutions nurse in a blue uniform, ready to care for you at home',
+      alt_cat12: 'Catalog of 12 types of IVs and their benefits — EMC Solutions IV Therapy at Home',
+      alt_cat18: 'Catalog of 18 types of IVs and their benefits — EMC Solutions IV Therapy at Home',
+      alt_cat12b: 'Second catalog with 12 featured IVs from EMC Solutions',
+      alt_lb: 'Enlarged EMC Solutions IV catalog'
     }
   };
   const MSG = {
@@ -643,8 +650,12 @@
   addEventListener('resize', () => { buildPath(); lastWordOn = -1; renderLab(labIdx, false); sched(); });
 
   /* ---------- Arranque ---------- */
-  let initial = 'es';
-  try { if (localStorage.getItem('emc-lang') === 'en') initial = 'en'; } catch (e) { /* ok */ }
+  /* Idioma inicial: 1) el que el visitante eligió con ES|EN; 2) si no eligió, el de su navegador
+     (español → ES, cualquier otro → EN, para que un visitante extranjero lo entienda de entrada). */
+  let initial = 'es', saved = null;
+  try { saved = localStorage.getItem('emc-lang'); } catch (e) { /* sin almacenamiento */ }
+  if (saved === 'en' || saved === 'es') initial = saved;
+  else { const nl = (navigator.languages && navigator.languages[0]) || navigator.language || 'es'; initial = /^es(-|$)/i.test(nl) ? 'es' : 'en'; }
   lang = initial;
   applyLang();
   buildPath();

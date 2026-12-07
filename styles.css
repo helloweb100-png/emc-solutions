@@ -99,7 +99,9 @@ html[lang="en"] [data-en-only]{display:none}
 .lang{display:inline-flex;align-items:center;gap:.4rem;font:600 .8rem var(--f-d);color:#B9C8EC}
 .lang button{padding:.3rem .45rem;border-radius:6px;color:inherit}
 .lang button[aria-pressed="true"]{color:var(--navy-900);background:var(--gold-l)}
-.hdr .lang{display:none}
+.hdr .lang{padding:.12rem .3rem;border:1px solid rgba(246,214,117,.45);border-radius:999px;background:rgba(255,255,255,.07)}
+.hdr .lang button{min-width:2rem;min-height:2rem}
+.hdr-cta{display:none}
 .burger{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);display:grid;place-content:center;gap:6px}
 .burger i{display:block;width:20px;height:2px;background:#fff;transition:transform .4s var(--ease)}
 .burger[aria-expanded="true"] i:first-child{transform:translateY(4px) rotate(45deg)}
@@ -145,6 +147,7 @@ html[lang="en"] [data-en-only]{display:none}
 .rot{display:inline-grid;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
 .rot em{grid-area:1/1;display:block;padding-right:.1em}
 .lead{font-size:clamp(1rem,1.5vw,1.2rem);color:#C9D6F5;max-width:36rem}
+.lead-en{margin-top:.7rem;max-width:36rem;font:italic 400 clamp(.92rem,1.3vw,1.05rem)/1.55 var(--f-i);color:var(--gold-l)}
 .cta-row{display:flex;flex-wrap:wrap;gap:.8rem;margin:1.8rem 0 1.6rem}
 .cta-row .btn{flex:1 1 15rem}
 .micro{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;font:600 .85rem var(--f-d);color:#C9D6F5}
@@ -178,7 +181,7 @@ html[lang="en"] [data-en-only]{display:none}
 .hero-go .hero-vis{animation:pop 1.4s .3s var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-.hero-txt>:nth-child(1){--i:0}.hero-txt>:nth-child(2){--i:1}.hero-txt>:nth-child(3){--i:2}.hero-txt>:nth-child(4){--i:3}.hero-txt>:nth-child(5){--i:4}
+.hero-txt>:nth-child(1){--i:0}.hero-txt>:nth-child(2){--i:1}.hero-txt>:nth-child(3){--i:2}.hero-txt>:nth-child(4){--i:3}.hero-txt>:nth-child(5){--i:4}.hero-txt>:nth-child(6){--i:5}
 .reveal-all .hero-txt>*,.reveal-all .hero-vis{opacity:1!important;transform:none!important;animation:none!important}
 
 /* ---------- Bolsa IV (SVG compartido) ---------- */
@@ -491,7 +494,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold);box-s
 
 /* ---------- ≥ 480 ---------- */
 @media (min-width:480px){
-  .hdr .lang{display:none}
+  .hdr-cta{display:inline-flex}
 }
 /* ---------- ≥ 768 ---------- */
 @media (min-width:768px){

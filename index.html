@@ -26,8 +26,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@1,500;1,700&family=Sora:wght@300;400;600;700;800&display=swap">
 <script>
 /* Marca "js" y respaldo: si algo falla, a los 8 s todo se muestra */
-(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');setTimeout(function(){d.classList.add('reveal-all')},8000);try{var l=localStorage.getItem('emc-lang');if(l==='en'){d.lang='en';}
-}catch(e){}
+(function(){var d=document.documentElement;d.className=d.className.replace('no-js','js');setTimeout(function(){d.classList.add('reveal-all')},8000);try{var l=localStorage.getItem('emc-lang');if(l!=='en'&&l!=='es'){var n=(navigator.languages&&navigator.languages[0])||navigator.language||'es';l=/^es(-|$)/i.test(n)?'es':'en';}if(l==='en'){d.lang='en';}}catch(e){}
 })();
 </script>
 <link rel="stylesheet" href="styles.css">
@@ -85,7 +84,7 @@
   </div>
 </header>
 <div class="menu" id="menu" aria-hidden="true">
-  <nav aria-label="Móvil" class="menu-nav">
+  <nav aria-label="Móvil" class="menu-nav" data-i18n-attr="aria-label:mob_aria">
     <a href="#sueros" data-i18n="n_sueros">Sueros</a>
     <a href="#objetivos" data-i18n="n_obj">Objetivos</a>
     <a href="#enfermeria" data-i18n="n_enf">Enfermería</a>
@@ -124,6 +123,7 @@
         <span aria-hidden="true" class="h1v"><span data-i18n="h1a">Recupera tu</span> <span class="rot"><em class="rw">energía</em></span> <span data-i18n="h1b">sin salir de casa.</span></span>
       </h1>
       <p class="lead" data-i18n="hero_sub">Sueroterapia y servicios médicos a domicilio las 24 horas en Ciudad de México y Estado de México. Todos los tipos de sueros, aplicados por personal capacitado, en la comodidad de tu hogar.</p>
+      <p class="lead-en" lang="en" data-en-only>IV therapy and medical services at home, 24/7 in Mexico City and the State of Mexico. Every type of IV, delivered by trained staff in the comfort of your home.</p>
       <div class="cta-row">
         <a class="btn btn-gold btn-lg mag pulse" href="#contacto" data-wa="hero"><span data-i18n="cta_hero">Quiero mi suero a domicilio</span></a>
         <a class="btn btn-ghost btn-lg mag" href="#sueros" data-i18n="cta_ver">Ver todos los sueros</a>
@@ -180,7 +180,7 @@
     </div>
     <div class="man-r" data-reveal="right">
       <div class="frame" data-par="8">
-        <img src="assets/img/suero-mujer.jpg" width="566" height="360" loading="lazy" alt="Mujer recibiendo sueroterapia en la comodidad de su hogar con EMC Solutions" style="object-position:60% 40%">
+        <img src="assets/img/suero-mujer.jpg" width="566" height="360" loading="lazy" alt="Mujer recibiendo sueroterapia en la comodidad de su hogar con EMC Solutions" data-i18n-attr="alt:alt_mujer" style="object-position:60% 40%">
         <span class="spk s1"></span><span class="spk s2"></span>
       </div>
       <div class="seal" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="sealp" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#sealp" startOffset="0">24/7 · SERVICIO · SERVICE · 24/7 · SERVICIO · SERVICE ·</textPath></text></svg><b>24/7</b></div>
@@ -280,7 +280,7 @@
     <div class="enf-grid">
       <div class="enf-left">
         <div class="arch" id="arch" data-reveal>
-          <div class="arch-in"><img src="assets/img/enfermera.jpg" width="364" height="840" loading="lazy" alt="Enfermera profesional de EMC Solutions con uniforme azul, lista para atender en casa" style="object-position:50% 20%"></div>
+          <div class="arch-in"><img src="assets/img/enfermera.jpg" width="364" height="840" loading="lazy" alt="Enfermera profesional de EMC Solutions con uniforme azul, lista para atender en casa" data-i18n-attr="alt:alt_enf" style="object-position:50% 20%"></div>
         </div>
         <p class="gpill"><span data-i18n="pill3">Personal capacitado</span><i></i><span data-i18n="mq7">Experiencia</span><i></i><span data-i18n="mq8">Confianza</span></p>
       </div>
@@ -317,8 +317,8 @@
   <div class="cat-stick">
     <h2 id="cat-t" class="cat-t" data-i18n="cat_h">Todos los sueros disponibles</h2>
     <div class="cat-stage">
-      <figure class="cat-b"><img id="cat12" src="assets/img/catalogo-12-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Catálogo con 12 tipos de sueros y sus beneficios — EMC Solutions IV Therapy at Home"></figure>
-      <figure class="cat-a"><img id="cat18" src="assets/img/catalogo-18-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Catálogo con 18 tipos de sueros y sus beneficios — EMC Solutions IV Therapy at Home"><span class="sweep"></span></figure>
+      <figure class="cat-b"><img id="cat12" src="assets/img/catalogo-12-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Catálogo con 12 tipos de sueros y sus beneficios — EMC Solutions IV Therapy at Home" data-i18n-attr="alt:alt_cat12"></figure>
+      <figure class="cat-a"><img id="cat18" src="assets/img/catalogo-18-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Catálogo con 18 tipos de sueros y sus beneficios — EMC Solutions IV Therapy at Home" data-i18n-attr="alt:alt_cat18"><span class="sweep"></span></figure>
     </div>
     <div class="cat-act" id="catAct">
       <button class="btn btn-ghost mag" type="button" id="lbOpen" data-i18n="view_full">Ver en grande</button>
@@ -326,11 +326,11 @@
     </div>
   </div>
   </div>
-  <figure class="cat-m wrap"><img src="assets/img/catalogo-12-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Segundo catálogo con 12 sueros destacados de EMC Solutions"></figure>
+  <figure class="cat-m wrap"><img src="assets/img/catalogo-12-sueros.jpg" width="1254" height="1254" loading="lazy" alt="Segundo catálogo con 12 sueros destacados de EMC Solutions" data-i18n-attr="alt:alt_cat12b"></figure>
 </section>
 <dialog id="lb" aria-label="Catálogo ampliado" data-i18n-attr="aria-label:lb_aria">
   <div class="lb-bar"><div class="lb-tabs"><button type="button" data-t="18" aria-pressed="true">18</button><button type="button" data-t="12" aria-pressed="false">12</button></div><button type="button" class="lb-x" id="lbClose" aria-label="Cerrar" data-i18n-attr="aria-label:close">✕</button></div>
-  <div class="lb-zoom"><img id="lbImg" src="assets/img/catalogo-18-sueros.jpg" alt="Catálogo de sueros EMC Solutions ampliado" width="1254" height="1254"></div>
+  <div class="lb-zoom"><img id="lbImg" src="assets/img/catalogo-18-sueros.jpg" alt="Catálogo de sueros EMC Solutions ampliado" data-i18n-attr="alt:alt_lb" width="1254" height="1254"></div>
 </dialog>
 
 <!-- ============ S8 COBERTURA ============ -->
@@ -347,8 +347,8 @@
       <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i><i class="ring r4"></i>
       <i class="sweep"></i>
       <span class="pin"><svg viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg></span>
-      <div class="rorb"><span class="rl a">Ciudad de México</span></div>
-      <div class="rorb rb"><span class="rl b">Estado de México</span></div>
+      <div class="rorb"><span class="rl a" data-i18n="cdmx">Ciudad de México</span></div>
+      <div class="rorb rb"><span class="rl b" data-i18n="edomex">Estado de México</span></div>
     </div>
   </div>
 </section>
