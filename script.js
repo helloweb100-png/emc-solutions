@@ -8,6 +8,7 @@
 
   /* ---------- WhatsApp: UNA sola constante (línea 1 = principal) ---------- */
   const WHATSAPP_LINEAS = [
+    { id: 'l0', numero: '525524157969', etiqueta: '55 2415 7969' },
     { id: 'l1', numero: '525667156122', etiqueta: '56 6715 6122' },
     { id: 'l2', numero: '527411639875', etiqueta: '74 1163 9875' }
   ];
@@ -139,7 +140,10 @@
       foot_aria: 'Footer', slogan: 'Your health, our priority',
       legal: 'Information is for guidance only. Services are provided by trained staff.',
       up: 'Back to top', wa_bub: 'Can we help?', wa_aria: 'WhatsApp',
-      cdmx: 'Mexico City', mob_aria: 'Mobile',
+      cdmx: 'Mexico City', mob_aria: 'Mobile', linea3: 'Line 3',
+      pres_h: 'Hangover <em>IV drips</em> delivered to your door',
+      pres_sub: 'Every type of IV you need, available 24/7 in the comfort of your home or hotel suite.',
+      pres_t2: 'Hotels & hotel zone', pres_cta: 'Get your hangover IV',
       alt_mujer: 'Woman receiving IV therapy in the comfort of her home with EMC Solutions',
       alt_enf: 'Professional EMC Solutions nurse in a blue uniform, ready to care for you at home',
       alt_cat12: 'Catalog of 12 types of IVs and their benefits — EMC Solutions IV Therapy at Home',
@@ -152,6 +156,7 @@
     es: {
       general: 'Hola EMC Solutions, me gustaría recibir información sobre sus servicios.',
       hero: 'Hola EMC Solutions, quiero mi suero a domicilio. ¿Me pueden ayudar?',
+      resaca: 'Hola EMC Solutions, quiero un suero para resaca. ¿Me pueden ayudar?',
       saber: 'Hola EMC Solutions, quiero saber más sobre sus servicios.',
       suero: 'Hola EMC Solutions, quiero el suero {x}. ¿Me pueden ayudar?',
       obj: 'Hola EMC Solutions, me interesa un suero para {x}. ¿Me pueden ayudar?',
@@ -166,6 +171,7 @@
     en: {
       general: 'Hello EMC Solutions, I would like information about your services.',
       hero: 'Hello EMC Solutions, I want my IV at home. Can you help me?',
+      resaca: 'Hello EMC Solutions, I want a hangover IV. Can you help me?',
       saber: 'Hello EMC Solutions, I would like to know more about your services.',
       suero: "Hello EMC Solutions, I want the {x}. Can you help me?",
       obj: 'Hello EMC Solutions, I am interested in an IV for {x}. Can you help me?',
@@ -180,11 +186,19 @@
   };
   const OBJ_EN = { 'Energía': 'Energy Boost', 'Inmunidad': 'Immunity', 'Cerebro y Memoria': 'Brain & Memory', 'Antienvejecimiento': 'Anti-Aging', 'Hidratación': 'Hydration', 'Rendimiento': 'Performance', 'Vitaminas': 'Vitamins', 'Sueño': 'Sleep' };
   const SV_EN = { 'Suero a domicilio': 'IV at home', 'Enfermería': 'Nursing', 'Cuidado de pacientes': 'Patient care', 'Otro': 'Other' };
-  const TITLE = { es: document.title, en: 'EMC Solutions | IV Therapy & Nursing at Home 24/7 in Mexico City & Edomex' };
+  const TITLE = { es: document.title, en: 'Hangover IV Drips Delivered in Mexico City | EMC Solutions' };
   const metaDesc = $('meta[name="description"]');
-  const DESC = { es: metaDesc ? metaDesc.content : '', en: 'IV therapy at home, nursing and medical services 24 hours a day in Mexico City and the State of Mexico. Every type of IV with trained staff. Message us on WhatsApp.' };
+  const DESC = { es: metaDesc ? metaDesc.content : '', en: 'Hangover IV drips and IV therapy delivered to your home or hotel 24/7 in Mexico City and the State of Mexico. Every type of IV. Message us on WhatsApp.' };
   let lang = 'es';
   const t = (k) => (lang === 'en' && I18N.en[k] !== undefined) ? I18N.en[k] : null;
+
+  /* ---------- Hero: su entrada se anima cuando llega a la pantalla (ya no es lo primero que se ve) ---------- */
+  (function heroEntry() {
+    const h = $('#inicio'); if (!h) return;
+    if (!('IntersectionObserver' in window)) { h.classList.add('seen'); return; }
+    const o = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { h.classList.add('seen'); o.disconnect(); } }, { threshold: .2 });
+    o.observe(h);
+  })();
 
   /* ---------- Cinta: duplicado para bucle sin salto ---------- */
   $$('[data-mq]').forEach(track => {

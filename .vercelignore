@@ -5,3 +5,7 @@ node_modules
 *.log
 Thumbs.db
 .DS_Store
+# audios privados del cliente: nunca se publican
+*.ogg
+*.opus
+*.m4a

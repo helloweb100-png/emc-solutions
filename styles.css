@@ -143,7 +143,7 @@ html[lang="en"] [data-en-only]{display:none}
 .chip{display:inline-flex;align-items:center;gap:.6rem;padding:.45rem .9rem;border-radius:999px;border:1px solid rgba(246,214,117,.35);background:rgba(255,255,255,.06);backdrop-filter:blur(8px);font:600 .78rem var(--f-d);letter-spacing:.06em;color:var(--gold-l)}
 .dot{width:8px;height:8px;border-radius:50%;background:#4ADE50;box-shadow:0 0 0 0 rgba(74,222,80,.7);animation:dotp 1.8s infinite}
 @keyframes dotp{70%{box-shadow:0 0 0 9px rgba(74,222,80,0)}100%{box-shadow:0 0 0 0 rgba(74,222,80,0)}}
-.hero h1{font-size:clamp(2.4rem,9vw,6.4rem);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:1.2rem 0 1.1rem;color:#fff;max-width:14ch}
+.hero h1,.hero h2{font-size:clamp(2.4rem,9vw,6.4rem);font-weight:800;line-height:1.02;letter-spacing:-.03em;margin:1.2rem 0 1.1rem;color:#fff;max-width:14ch;overflow:visible;padding-bottom:0}
 .rot{display:inline-grid;overflow:hidden;vertical-align:bottom;padding-bottom:.14em;margin-bottom:-.14em}
 .rot em{grid-area:1/1;display:block;padding-right:.1em}
 .lead{font-size:clamp(1rem,1.5vw,1.2rem);color:#C9D6F5;max-width:36rem}
@@ -174,11 +174,30 @@ html[lang="en"] [data-en-only]{display:none}
 .mouse{width:22px;height:34px;border:1.5px solid rgba(255,255,255,.55);border-radius:12px;position:relative}
 .mouse b{position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--gold-l);animation:wheel 1.8s infinite}
 @keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+/* ---------- Presentación (primera pantalla) ---------- */
+.pres{min-height:100svh;overflow:clip;background:linear-gradient(170deg,var(--navy-950) 0%,var(--navy-900) 55%,var(--blue) 120%);display:flex;align-items:center;justify-content:center;padding:6.5rem 1.25rem 5.5rem;text-align:center}
+.pres .bigtxt{left:50%;transform:translate(-50%,-50%);font-size:clamp(9rem,52vw,40rem)}
+.pres .spk{z-index:1}
+.pres .s1{left:9%;top:26%}.pres .s2{right:11%;top:20%;width:14px;height:14px;animation-delay:.9s}.pres .s3{left:16%;bottom:24%;width:12px;height:12px;animation-delay:1.7s}.pres .s4{right:15%;bottom:28%;width:16px;height:16px;animation-delay:2.2s}
+.pres-in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.pres h1{font-size:clamp(2.7rem,10.5vw,7.2rem);font-weight:800;line-height:1.02;letter-spacing:-.035em;margin:1.4rem 0 1rem;color:#fff;max-width:15ch;text-wrap:balance;overflow:visible;padding-bottom:0}
+.pres h1 em{white-space:nowrap;padding-right:.16em;margin-right:-.1em}
+html[lang="en"] .pres h1{font-size:clamp(2.5rem,8.8vw,6.4rem);max-width:17ch}
+.pres-en{font:italic 700 clamp(1.3rem,4.6vw,2.8rem)/1.2 var(--f-i);color:var(--gold-l);max-width:24ch;text-wrap:balance;margin-bottom:1.5rem}
+.pres-en em{font-weight:700}
+.pres-sub{font-size:clamp(1.05rem,2.1vw,1.45rem);line-height:1.5;color:#D5E0FA;max-width:40rem;text-wrap:balance}
+.pres-sub-en{font-style:italic;font-size:clamp(.95rem,1.7vw,1.15rem);color:#B9C8EC;margin-top:.55rem}
+.pres-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.6rem}
+.pres .cta-row{justify-content:center;margin:1.8rem 0 0}
+.js .pres-in>*{opacity:0;transform:translateY(26px)}
+.hero-go .pres-in>*{animation:up 1s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
+.pres-in>:nth-child(1){--i:0}.pres-in>:nth-child(2){--i:1}.pres-in>:nth-child(3){--i:2}.pres-in>:nth-child(4){--i:3}.pres-in>:nth-child(5){--i:4}.pres-in>:nth-child(6){--i:5}.pres-in>:nth-child(7){--i:6}
+.reveal-all .pres-in>*{opacity:1!important;transform:none!important;animation:none!important}
 /* entrada del hero */
 .js .hero-txt>*{opacity:0;transform:translateY(26px)}
 .js .hero-vis{opacity:0;transform:scale(.92)}
-.hero-go .hero-txt>*{animation:up 1s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
-.hero-go .hero-vis{animation:pop 1.4s .3s var(--ease) both}
+.hero-go .hero.seen .hero-txt>*{animation:up 1s var(--ease) both;animation-delay:calc(var(--i,0)*.12s)}
+.hero-go .hero.seen .hero-vis{animation:pop 1.4s .3s var(--ease) both}
 @keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .hero-txt>:nth-child(1){--i:0}.hero-txt>:nth-child(2){--i:1}.hero-txt>:nth-child(3){--i:2}.hero-txt>:nth-child(4){--i:3}.hero-txt>:nth-child(5){--i:4}.hero-txt>:nth-child(6){--i:5}

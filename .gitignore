@@ -7,3 +7,7 @@ Thumbs.db
 .DS_Store
 *.log
 .cache/
+# audios privados del cliente: nunca se publican
+*.ogg
+*.opus
+*.m4a
